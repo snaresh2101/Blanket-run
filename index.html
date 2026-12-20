@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 40'%3E%3Cg transform='rotate(-16 28 20)'%3E%3Crect x='11' y='10' width='32' height='20' rx='9' fill='%23C4452D'/%3E%3Crect x='18' y='10' width='3.6' height='20' fill='%23E0A83A'/%3E%3Crect x='29' y='10' width='3.6' height='20' fill='%23E0A83A'/%3E%3Cellipse cx='42' cy='20' rx='5' ry='10' fill='%23EADBC2'/%3E%3Cellipse cx='42' cy='20' rx='3' ry='6.5' fill='none' stroke='%23C4452D' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blanket Run · Keep someone warm tonight</title>
+<meta name="description" content="Donated blankets, jackets and sweaters, matched to the shelters that need them most.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--paper:#F4F1EA;--card:#FBFAF6;--ink:#1B2422;--mute:#66726E;--line:#D9D4C7;--pine:#173A34;--pine2:#21504A;--red:#C4452D;--gold:#E0A83A;--ok:#1E6B4F;--bad:#A8301F;--hero-ink:#F4F1EA;--qty:#21504A}
+@media(prefers-color-scheme:dark){:root{--qty:#7FC4B8;--paper:#111A18;--card:#18231F;--ink:#ECE8DD;--mute:#9DAAA5;--line:#2B3A35;--pine:#0C1513;--pine2:#18322D;--red:#E0634A;--ok:#6CCB9F;--bad:#FF9482}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root[data-theme="pine"]{--paper:#F4F1EA;--card:#FBFAF6;--ink:#1B2422;--mute:#66726E;--line:#D9D4C7;--pine:#173A34;--pine2:#21504A;--qty:#21504A;--red:#C4452D;--gold:#E0A83A;--ok:#1E6B4F;--bad:#A8301F;--hero-ink:#F4F1EA}
+:root[data-theme="frost"]{--paper:#EAF1F8;--card:#FFFFFF;--ink:#13202E;--mute:#5A6B7C;--line:#CFDCE8;--pine:#16324F;--pine2:#1F5F9E;--qty:#1F5F9E;--red:#2F6FDE;--gold:#F0B44C;--ok:#1B7A55;--bad:#B3321F;--hero-ink:#F2F7FC}
+:root[data-theme="ember"]{--paper:#1A1411;--card:#251C17;--ink:#F3E9DD;--mute:#BCA998;--line:#3C2F27;--pine:#3A1D12;--pine2:#E8A54B;--qty:#F0B04F;--red:#EE6B35;--gold:#F4BC52;--ok:#7ED3A4;--bad:#FF9C86;--hero-ink:#FFF0E2}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.themes{display:flex;align-items:center;gap:9px}.tl{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--hero-ink);opacity:.7}
+button.sw{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+button.sw[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2,h3,.qty{font-family:Fraunces,Georgia,serif;margin:0}
+.hero{background:var(--pine);color:var(--hero-ink);padding:calc(26px + env(safe-area-inset-top,0)) 22px 46px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.035) 22px 24px)}
+.in{max-width:1060px;margin:0 auto;position:relative}
+.brand{font:600 1rem Fraunces,serif;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.brand .mark{width:52px;height:42px;flex:none}[hidden]{display:none!important}.who input:disabled{opacity:1;background:#E4E1D8;color:#1B2422}
+h1{font-size:clamp(2.4rem,8.5vw,5rem);font-weight:800;line-height:1.02;margin:34px 0 14px;max-width:11ch;letter-spacing:-.02em}
+.lead{max-width:46ch;font-size:1.1rem;color:#D8D5CA;margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:30px}
+.nums div{font-size:.85rem;color:#BFD0CB;text-transform:uppercase;letter-spacing:.07em}
+.nums b{display:block;font:800 2.5rem/1 Fraunces,serif;color:#fff;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.who{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.who label{font-weight:600}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+.who input{background:#fff;color:#1B2422;width:min(100%,260px);border-color:transparent}
+button{font:600 1rem "Instrument Sans",sans-serif;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 16px;cursor:pointer;min-height:44px}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button.quiet{background:transparent;color:var(--ink);border-color:var(--line)}
+button.sm{min-height:32px;padding:3px 10px;font-size:.85rem}
+body.busy button{opacity:.55;pointer-events:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:1060px;margin:0 auto;padding:0 20px 70px}
+#msg{margin:22px 0 0;min-height:1.6em;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:26px 0 8px;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;color:var(--mute);font-size:.95rem}
+.how li::before{content:counter(s);display:block;font:800 1.6rem Fraunces,serif;color:var(--red)}
+.how b{color:var(--ink)}
+@media(max-width:720px){.how{grid-template-columns:1fr;gap:8px}.how li::before{display:inline;margin-right:8px}}
+.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:44px;margin-top:34px}
+@media(max-width:860px){.cols{grid-template-columns:1fr;gap:34px}}
+h2{font-size:1.7rem;font-weight:800;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:.95rem}
+.row{display:grid;grid-template-columns:78px 1fr;gap:4px 16px;padding:18px 0;border-top:1.5px solid var(--line)}
+.row:last-of-type{border-bottom:1.5px solid var(--line)}
+.qty{font-size:2.5rem;font-weight:800;line-height:1;color:var(--qty)}
+.row h3{font-size:1.2rem;font-weight:600}
+.where{color:var(--mute);font-size:.95rem}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;padding:2px 9px;border-radius:99px;margin-left:8px;vertical-align:2px;border:1.5px solid currentColor}
+.s-available{color:var(--ok)}.s-claimed{color:var(--red)}.s-delivered{color:var(--mute)}
+.row.delivered{opacity:.6}
+.info{grid-column:2;font-size:.95rem;margin:2px 0}.warn{color:var(--bad);font-weight:600}
+.acts{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.shelter{padding:16px 0;border-top:1.5px solid var(--line)}.shelter:last-of-type{border-bottom:1.5px solid var(--line)}
+.shelter h3{font-size:1.15rem;font-weight:600}.shelter .where{margin-bottom:8px}
+.need{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;font-size:.92rem;margin-top:7px}
+.meter{height:9px;border-radius:5px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--red);border-radius:5px}
+.meter.zero i{background:var(--ok)}
+.desk{margin-top:14px;font-size:.92rem;color:var(--mute)}
+.desk form,.give{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.desk input{flex:1 1 120px}
+.give{margin-top:18px;padding:16px;border:1.5px dashed var(--line);border-radius:12px}.give b{flex-basis:100%}
+.give input[type=text]{flex:2 1 170px}.give select,.give input[type=number]{flex:1 1 100px}
+ol.log{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:.9rem}
+.demo{margin-top:40px;padding:16px;border:1.5px dashed var(--red);border-radius:12px;display:none}
+.demo.on{display:block}.demo p{margin:0 0 10px;color:var(--mute);font-size:.9rem}
+.demo .acts{grid-column:auto}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:.88rem}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:up .6s ease both}@keyframes up{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<div class="top"><div class="brand"><svg class="mark" viewBox="0 0 50 40" aria-hidden="true"><path d="M1 14h7M0 20h9M2 26h7" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round" opacity=".55" fill="none"/><g transform="rotate(-16 28 20)"><rect x="11" y="10" width="32" height="20" rx="9" fill="#C4452D"/><path d="M13 17h28M13 23h28" stroke="#9E3322" stroke-width="1.2" opacity=".7"/><rect x="18" y="10" width="3.6" height="20" fill="#E0A83A"/><rect x="29" y="10" width="3.6" height="20" fill="#E0A83A"/><ellipse cx="42" cy="20" rx="5" ry="10" fill="#EADBC2"/><ellipse cx="42" cy="20" rx="3.4" ry="7" fill="none" stroke="#C4452D" stroke-width="1.3"/><ellipse cx="42" cy="20" rx="1.7" ry="3.6" fill="none" stroke="#C4452D" stroke-width="1.3"/></g></svg>BLANKET RUN</div><div class="themes" role="group" aria-label="Colour theme"><span class="tl">Theme</span><button class="sw" type="button" data-theme="pine" aria-label="Pine theme" title="Pine" aria-pressed="false" style="--a:#173A34;--b:#C4452D"></button><button class="sw" type="button" data-theme="frost" aria-label="Frost theme" title="Frost" aria-pressed="false" style="--a:#16324F;--b:#2F6FDE"></button><button class="sw" type="button" data-theme="ember" aria-label="Ember theme" title="Ember" aria-pressed="false" style="--a:#3A1D12;--b:#EE6B35"></button></div></div>
+<h1>Keep someone warm tonight.</h1>
+<p class="lead">Coats, blankets and sweaters are sitting in halls and libraries while shelters run short. Pick up a bundle, and we’ll tell you where it’s needed most.</p>
+<div class="nums" id="nums"></div>
+<form class="who" id="whof"><label for="name">Who’s helping?</label><input id="name" maxlength="40" autocomplete="name" placeholder="Your first name"><button class="red" id="nameBtn" type="submit">Confirm</button></form>
+</div></header>
+<main>
+<p id="msg" role="status" aria-live="polite"></p>
+<ol class="how"><li><b>Pick a bundle.</b> See what’s waiting near you.</li><li><b>We match it.</b> It goes to the shelter with the biggest gap.</li><li><b>Drop it off.</b> Tap delivered, and the shelter’s need updates.</li></ol>
+<div class="cols">
+<section aria-labelledby="hp"><h2 id="hp">Waiting for pickup</h2><p class="sub">Claim one, and nobody else can take it.</p><div id="rows"></div>
+<form class="give" id="give" aria-label="List a donation"><b>Have items to give? List them here.</b>
+<input id="dp" type="text" maxlength="60" placeholder="Where can they be collected?" aria-label="Pickup place" required>
+<select id="di" aria-label="Item"><option value="blanket">Blankets</option><option value="jacket">Jackets</option><option value="sweater">Sweaters</option></select>
+<input id="dq" type="number" min="1" max="500" value="10" aria-label="How many" required><button class="red" type="submit">List it</button></form></section>
+<section aria-labelledby="hs"><h2 id="hs">Where it’s needed</h2><p class="sub">What each shelter still has to find.</p><div id="shel"></div>
+<div class="desk" id="desk"></div>
+<h2 style="margin-top:30px;font-size:1.2rem">Just now</h2><ol class="log" id="log"></ol></section>
+</div>
+<div class="demo" id="demo"><p><b>Demo tools</b> (only visible with #demo in the address). Unlock the shelter desk first.</p>
+<div class="acts"><button class="red" id="clash" type="button">Two volunteers, one bundle</button><button class="red" id="mid" type="button">Shelter needs drop mid-route</button><button class="quiet" id="reset" type="button">Reset data</button></div></div>
+</main>
+<footer>Blanket Run is a volunteer coordination tool. Pickups not delivered within 4 hours return to the board automatically.</footer>
+<script>
+/* PASTE your Lambda Function URL between the quotes, e.g. https://abc123.lambda-url.ap-south-1.on.aws/ */
+var API="PASTE_YOUR_FUNCTION_URL_HERE";
+var W={blanket:["blanket","blankets"],jacket:["jacket","jackets"],sweater:["sweater","sweaters"]},KEYS=["blanket","jacket","sweater"];
+var S={bundles:[],shelters:[],delivered:0},LOG=[],busy=false,pin="",VID="",loaded=false;
+try{VID=localStorage.getItem("br.vid")||"";if(!VID){VID=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"v"+Date.now()+Math.random().toString(36).slice(2);localStorage.setItem("br.vid",VID)}}catch(e){VID=VID||"v"+Date.now()+Math.random().toString(36).slice(2)}
+var TH=["pine","frost","ember"];try{var th0=localStorage.getItem("br.theme");if(th0&&TH.indexOf(th0)>-1)document.documentElement.setAttribute("data-theme",th0)}catch(e){}
+function markTheme(){var c=document.documentElement.getAttribute("data-theme")||"";Array.prototype.forEach.call(document.querySelectorAll(".sw"),function(b){b.setAttribute("aria-pressed",String(b.dataset.theme===c))})}
+function setTheme(t){if(TH.indexOf(t)<0)return;document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("br.theme",t)}catch(e){}markTheme()}
+var NAME="",DESKK="";try{pin=sessionStorage.getItem("br.pin")||"";NAME=localStorage.getItem("br.name")||""}catch(e){}
+function $n(){return document.getElementById("name")}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pl(k,n){return W[k][n===1?0:1]}
+function say(t,c){$("msg").textContent=t;$("msg").className=c||""}
+function note(t){LOG.unshift(new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" · "+t);LOG=LOG.slice(0,5)}
+function sn(id){var s=S.shelters.filter(function(x){return x.id===id})[0];return s?s.name:"the shelter"}
+function by(id){return S.bundles.filter(function(x){return x.id===id})[0]}
+async function call(a,p){
+ if(API.indexOf("PASTE")===0)throw new Error("setup");
+ var r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({action:a,vid:VID},p||{}))});
+ var j=await r.json().catch(function(){return{}});
+ if(j.bundles){S.bundles=j.bundles;S.shelters=j.shelters;S.delivered=j.delivered||0;loaded=true}
+ if(!j.bundles&&!j.error)throw new Error("server");
+ return j}
+async function act(a,p){
+ busy=true;document.body.classList.add("busy");
+ try{var j=await call(a,p);return j}
+ catch(e){say(e.message==="setup"?"This site isn’t connected to its server yet.":"We can’t reach the server. Check your connection and try again.","bad");return null}
+ finally{busy=false;document.body.classList.remove("busy");render()}}
+function res(j,m){if(!j)return false;if(j.ok){say(m,"ok");return true}say(j.error||"That didn’t work. Please try again.","bad");return false}
+function nm(){return NAME}
+function syncName(){var i=$n(),b=$("nameBtn");if(NAME)i.value=NAME;i.disabled=!!NAME;b.textContent=NAME?"Change":"Confirm"}
+function render(){
+ var open=0,left=0;
+ S.bundles.forEach(function(b){if(b.status==="available")open++});
+ S.shelters.forEach(function(s){KEYS.forEach(function(k){left+=s.need[k]})});
+ $("nums").innerHTML="<div><b>"+open+"</b>bundles waiting</div><div><b>"+left+"</b>items still needed</div><div><b>"+S.delivered+"</b>items delivered</div>";
+ var rank={available:0,claimed:1,delivered:2};
+ var list=S.bundles.slice().sort(function(a,b){return rank[a.status]-rank[b.status]||a.id-b.id});
+ $("rows").innerHTML=list.length?list.map(function(b){
+  var info="",acts="",warn="";
+  if(b.status==="claimed"){
+   info=b.mine?"You’re taking this to <b>"+esc(sn(b.dest))+"</b>.":esc(b.by)+" is taking this to "+esc(sn(b.dest))+".";
+   var s=S.shelters.filter(function(x){return x.id===b.dest})[0];
+   if(b.reroute)warn="Things changed: "+esc(sn(b.dest))+" needs fewer now. "+(b.mine?"Please redirect to "+esc(sn(b.reroute))+".":"");
+   else if(b.mine&&s&&s.need[b.item]===0)warn="This shelter no longer needs these. You can release the bundle so another shelter can get it.";
+   if(b.mine)acts=(b.reroute?'<button class="red" data-redir="'+b.id+'">Redirect to '+esc(sn(b.reroute))+'</button>':'<button data-done="'+b.id+'">I’ve delivered it</button>')+'<button class="quiet" data-drop="'+b.id+'">Release</button>'}
+  else if(b.status==="available")acts='<button class="red" data-claim="'+b.id+'" data-v="'+b.v+'">I’ll take this</button>';
+  else info="Delivered to "+esc(sn(b.dest))+" by "+esc(b.by)+". Thank you!";
+  return '<div class="row '+b.status+'"><div class="qty">'+b.qty+'</div><div><h3>'+pl(b.item,b.qty)+'<span class="chip s-'+b.status+'">'+(b.status==="available"?"open":b.status)+'</span></h3><div class="where">'+esc(b.point)+'</div></div>'+(info?'<p class="info">'+info+'</p>':"")+(warn?'<p class="info warn">'+warn+'</p>':"")+(acts?'<div class="acts">'+acts+"</div>":"")+"</div>"}).join(""):'<p class="sub">Nothing is waiting right now. Thank you for checking.</p>';
+ $("shel").innerHTML=S.shelters.map(function(s){
+  return '<div class="shelter"><h3>'+esc(s.name)+'</h3><div class="where">'+esc(s.area)+"</div>"+KEYS.map(function(k){
+   var n=s.need[k];
+   return '<div class="need"><span>'+W[k][1]+'</span><div class="meter'+(n===0?" zero":"")+'" aria-hidden="true"><i style="width:'+Math.min(100,n)+'%"></i></div><span>'+(n===0?"covered":n+" needed")+(pin?'<button class="quiet sm" style="margin-left:6px" data-need="'+s.id+"|"+k+'|-10" aria-label="Lower '+W[k][1]+' need at '+esc(s.name)+' by 10">-10</button><button class="quiet sm" data-need="'+s.id+"|"+k+'|10" aria-label="Raise '+W[k][1]+' need at '+esc(s.name)+' by 10">+10</button>':"")+"</span></div>"}).join("")+"</div>"}).join("");
+ var dk=pin?"on":"off";if(dk!==DESKK){DESKK=dk;$("desk").innerHTML=pin?'Shelter desk is unlocked. Use -10 / +10 when a shelter’s needs change. <button class="quiet sm" id="lock" type="button">Lock</button>':'Shelter coordinator? <button class="quiet sm" id="unlock" type="button">Unlock the desk</button><form id="pinf" hidden><input id="pinv" type="password" placeholder="Shelter PIN" aria-label="Shelter PIN" autocomplete="off"><button class="red sm" type="submit">Unlock</button></form>'}
+ $("log").innerHTML=LOG.length?LOG.map(function(t){return"<li>"+esc(t)+"</li>"}).join(""):"<li>Nothing yet.</li>";
+ $("demo").classList.toggle("on",location.hash==="#demo")}
+function setPin(p){pin=p;try{p?sessionStorage.setItem("br.pin",p):sessionStorage.removeItem("br.pin")}catch(e){}}
+document.addEventListener("click",async function(e){
+ var t=e.target.closest("button");if(!t||busy)return;var d=t.dataset,j,n;
+ if(d.theme){setTheme(d.theme);return}
+ if(d.claim){n=nm();if(!n){say("Please type your first name at the top and press Confirm, so the shelter knows who’s coming.","bad");$n().focus();return}
+  j=await act("claim",{id:+d.claim,who:n,seenV:+d.v});
+  if(j&&j.ok){var b=by(+d.claim);say("It’s yours. Take it to "+sn(b.dest)+". Thank you!","ok");note(n+" took "+b.qty+" "+pl(b.item,b.qty)+" to "+sn(b.dest))}
+  else if(j&&j.conflict)say("Someone just beat you to that one"+(j.by?" ("+j.by+")":"")+". Here are the ones still open.","bad");
+  else if(j)say(j.error,"bad");render()}
+ if(d.done){j=await act("deliver",{id:+d.done});if(res(j,"Delivered. Thank you, you made someone’s night warmer."))note("A bundle was delivered");render()}
+ if(d.drop){j=await act("drop",{id:+d.drop});res(j,"Released. It’s back on the board.");render()}
+ if(d.redir){j=await act("redirect",{id:+d.redir});if(res(j,"Redirected. Take it to the new shelter."))note("A delivery was redirected");render()}
+ if(d.need){var p=d.need.split("|");j=await act("need",{shelterId:p[0],item:p[1],delta:+p[2],pin:pin});
+  if(j&&j.error==="Wrong shelter PIN."){setPin("");say("That PIN didn’t work. The desk is locked.","bad")}
+  else if(res(j,"Updated. Volunteers already on the road have been re-checked."))note(sn(p[0])+" updated its needs");render()}
+ if(t.id==="unlock"){$("pinf").hidden=false;$("pinv").focus()}
+ if(t.id==="lock"){setPin("");render()}
+ if(t.id==="clash"){var f=S.bundles.filter(function(x){return x.status==="available"})[0];if(!f){say("No open bundle. Reset the data first.","bad");return}
+  var r=await Promise.all([call("claim",{id:f.id,who:"Volunteer A",vid:"demo-volunteer-A",seenV:f.v}),call("claim",{id:f.id,who:"Volunteer B",vid:"demo-volunteer-B",seenV:f.v})].map(function(p){return p.catch(function(){return null})}));
+  var w=r[0]&&r[0].ok?"A":"B";note("Clash: only Volunteer "+w+" got the bundle");say("Both tapped at the same instant. Volunteer "+w+" got it, and the other was told it was taken. Nothing was double-booked.","ok");await act("state");render()}
+ if(t.id==="mid"){if(!pin){say("Unlock the shelter desk first (it needs the PIN).","bad");return}
+  n=nm();if(!n){say("Type your name and press Confirm first. This test runs as you, so you can press Redirect.","bad");$n().focus();return}
+  var c=S.bundles.filter(function(x){return x.status==="claimed"&&x.mine&&!x.reroute})[0];
+  if(!c){var o=S.bundles.filter(function(x){return x.status==="available"})[0];if(!o){say("No bundle to test with. Reset the data.","bad");return}
+   var cj=await act("claim",{id:o.id,who:n,seenV:o.v});if(!cj||!cj.ok){if(cj)say(cj.error||"Couldn’t start the test.","bad");return}c=by(o.id)}
+  if(!c||!c.dest){say("Couldn’t start the test. Try again.","bad");return}
+  await act("need",{shelterId:c.dest,item:c.item,delta:-1000,pin:pin});note(sn(c.dest)+" no longer needs "+pl(c.item,2)+" while someone is on the road");say("The shelter’s need dropped mid-route. The delivery is flagged and a new shelter is suggested.","ok");render()}
+ if(t.id==="reset"){if(!pin){say("Unlock the shelter desk first (it needs the PIN).","bad");return}j=await act("reset",{pin:pin});if(res(j,"Data reset."))LOG=[];render()}
+});
+document.addEventListener("submit",async function(e){
+ e.preventDefault();if(busy)return;
+ if(e.target.id==="give"){var j=await act("donate",{point:$("dp").value,item:$("di").value,qty:$("dq").value});if(res(j,"Thank you! Your donation is on the board.")){note("New donation listed");$("dp").value=""}render()}
+ if(e.target.id==="whof"){
+  if(NAME){NAME="";try{localStorage.removeItem("br.name")}catch(x){}syncName();$n().value="";$n().focus();say("Type your name and press Confirm.","")}
+  else{var v0=$n().value.trim();if(!v0){say("Please type your first name first.","bad");$n().focus();return}NAME=v0;try{localStorage.setItem("br.name",v0)}catch(x){}syncName();say("Hi "+v0+"! You can now pick up bundles.","ok")}return}
+ if(e.target.id==="pinf"){var v=$("pinv").value.trim();if(!v)return;
+  var pj=await act("need",{shelterId:"a",item:"blanket",delta:0,pin:v});
+  if(pj&&pj.ok){setPin(v);DESKK="";say("Desk unlocked.","ok")}else if(pj)say(pj.error==="Wrong shelter PIN."?"That PIN didn’t work.":(pj.error||"Couldn’t unlock."),"bad");render()}
+});
+syncName();markTheme();
+window.addEventListener("hashchange",render);
+async function tick(){if(document.visibilityState!=="visible"||busy)return;
+ try{await call("state");if($("msg").textContent.indexOf("Connection lost")===0)say("")}catch(e){if(e.message==="setup"&&!$("msg").textContent)say("Setup needed: paste your Function URL into index.html.","bad");else if(loaded)say("Connection lost. Retrying…","bad")}render()}
+render();tick();setInterval(tick,6000);
+</script>
+</body>
+</html>
